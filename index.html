@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Manrope:wght@400;500;600;700&display=swap">
-  <link rel="stylesheet" href="assets/style.css?v=12">
+  <link rel="stylesheet" href="assets/style.css?v=13">
   <script>
     // Оформление, выбранное Мухаммадом и Эминой, применяется сразу, без мигания старых цветов.
     try {
@@ -179,9 +179,15 @@
   <!-- Общая песня -->
   <aside id="music" class="music" hidden>
     <div class="music-panel" id="music-panel">
-      <div class="music-head">
+      <div class="music-grip" aria-hidden="true"></div>
+      <div class="music-head" id="music-head">
         <span>Наша песня</span>
-        <button type="button" class="link" id="music-change" hidden>Сменить</button>
+        <div class="music-head-btns">
+          <button type="button" class="link" id="music-change" hidden>Сменить</button>
+          <button type="button" class="music-hide" id="music-hide" aria-label="Скрыть плеер, музыка продолжит играть" title="Скрыть (музыка продолжит играть)">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+          </button>
+        </div>
       </div>
       <div class="music-empty" id="music-empty" hidden>
         <p>Здесь будет играть наша песня</p>
@@ -306,6 +312,6 @@
 
   <script src="assets/config.js?v=3"></script>
   <script src="assets/vendor/supabase.js?v=2.120.0"></script>
-  <script src="assets/app.js?v=11"></script>
+  <script src="assets/app.js?v=12"></script>
 </body>
 </html>

@@ -660,7 +660,17 @@ svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width:
   transform: translateY(10px) scale(0.96);
   pointer-events: none;
 }
-.music-head { display: flex; align-items: center; justify-content: space-between; margin: 0 2px 10px; }
+.music-head { display: flex; align-items: center; justify-content: space-between; margin: 0 2px 10px; touch-action: none; cursor: grab; user-select: none; -webkit-user-select: none; }
+.music-head-btns { display: flex; align-items: center; gap: 14px; }
+.music-hide {
+  display: grid; place-items: center; width: 36px; height: 36px; padding: 0;
+  border: 1px solid var(--line-2); border-radius: 50%; background: rgba(var(--hi-rgb), 0.06);
+  color: var(--text); cursor: pointer;
+}
+.music-hide:active { transform: scale(0.94); }
+/* Ручка: плеер можно потянуть вниз за шапку, и он спрячется. */
+.music-grip { width: 38px; height: 4px; margin: -4px auto 8px; border-radius: 4px; background: var(--line-2); touch-action: none; }
+.music-panel.dragging { transition: none; }
 .music-head span { font-family: var(--serif); font-size: 22px; font-weight: 600; }
 .music-frame { min-height: 190px; }
 .music-hint { margin: 10px 2px 0; color: var(--muted); font-size: 12px; line-height: 1.4; }

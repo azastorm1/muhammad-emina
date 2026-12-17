@@ -2356,6 +2356,34 @@
     document.addEventListener("keydown", kick, true);
 
     $("music-toggle").addEventListener("click", () => setMusicOpen(!$("music").classList.contains("open")));
+    $("music-hide").addEventListener("click", () => setMusicOpen(false));
+    {
+      // Потянули шапку плеера вниз — плеер уезжает и прячется, а музыка играет дальше.
+      const head = $("music-head"), panel = $("music-panel");
+      let y0 = null, dy = 0;
+      const reset = () => { panel.classList.remove("dragging"); panel.style.transform = ""; panel.style.opacity = ""; };
+      head.addEventListener("pointerdown", (e) => {
+        if (e.target.closest("button")) return;
+        y0 = e.clientY; dy = 0;
+        panel.classList.add("dragging");
+        try { head.setPointerCapture(e.pointerId); } catch {}
+      });
+      head.addEventListener("pointermove", (e) => {
+        if (y0 == null) return;
+        dy = Math.max(0, e.clientY - y0);
+        panel.style.transform = `translateY(${dy}px)`;
+        panel.style.opacity = String(Math.max(0.2, 1 - dy / 260));
+      });
+      const end = () => {
+        if (y0 == null) return;
+        const hide = dy > 60;
+        y0 = null; dy = 0;
+        reset();
+        if (hide) setMusicOpen(false);
+      };
+      head.addEventListener("pointerup", end);
+      head.addEventListener("pointercancel", end);
+    }
     $("music-change").addEventListener("click", () => openMusicDialog("main"));
     $("music-change-2").addEventListener("click", () => openMusicDialog("main"));
     $("music-add").addEventListener("click", () => openMusicDialog("main"));
