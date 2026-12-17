@@ -2,8 +2,8 @@
 window.SITE_CONFIG = {
   // Хранилище фото (Supabase → Project Settings → API). Этот ключ публичный, его можно хранить на сайте:
   // что кому можно, решают права доступа в базе (supabase/setup.sql).
-  supabaseUrl: "",
-  supabaseKey: "",
+  supabaseUrl: "https://ncfkjwlcnaxoufyghtma.supabase.co",
+  supabaseKey: "sb_publishable_b935T3A1puVxXe3UU_pj9g_m3uXBLmz",
 
   // Ключ сайта: из него и пароля админов получается пароль аккаунтов в Supabase. После запуска не менять.
   siteKey: "muhammad-emina",
@@ -17,7 +17,7 @@ window.SITE_CONFIG = {
 
   // Дата, с которой вы вместе (ГГГГ-ММ-ДД), для счётчика дней. Пусто — строка под именами скрыта
   // (или показывает текст из together).
-  startDate: "",
+  startDate: "2026-12-10",
   together: "",
 
   // Песня по умолчанию, пока на сайте не выбрали свою:
